@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja Fuerte</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .caja {
+            width: 400px;
+            padding: 40px;
+            background: #222;
+            border: 3px solid #777;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px black;
+        }
+
+        .candado {
+            font-size: 70px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .pista {
+            margin: 25px 0;
+            padding: 15px;
+            background: #333;
+            border-radius: 10px;
+            color: #ccc;
+        }
+
+        input {
+            width: 80%;
+            padding: 14px;
+            font-size: 18px;
+            text-align: center;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        #recompensa {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .boton-recompensa {
+            display: inline-block;
+            padding: 15px 25px;
+            background: white;
+            color: #111;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .boton-recompensa:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="caja">
+
+        <div class="candado">🔒</div>
+
+        <h1>CAJA FUERTE</h1>
+
+        <p>Esta caja contiene una pista importante.</p>
+
+        <div class="pista">
+            💡 <strong>PISTA:</strong><br><br>
+            Amelia sabe el código.
+        </div>
+
+        <p>Introduce el código:</p>
+
+        <input 
+            type="text" 
+            id="codigo" 
+            placeholder="Código"
+        >
+
+        <br>
+
+        <button onclick="abrirCaja()">🔓 ABRIR CAJA</button>
+
+        <div id="mensaje"></div>
+
+        <div id="recompensa">
+
+            <h2>🎉 ¡CAJA ABIERTA!</h2>
+
+            <p>Has encontrado la siguiente pista.</p>
+
+            <a 
+                class="boton-recompensa"
+                href="https://docs.google.com/document/d/1XLxBRv7yVCgkcUBxNFpLXVViZRVD-gw3lgempW-lrss/edit?usp=sharing"
+                target="_blank"
+            >
+                🔐 VER LA RECOMPENSA
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function abrirCaja() {
+
+            let codigo = document
+                .getElementById("codigo")
+                .value
+                .trim();
+
+            if (codigo === "02/08/2026" || codigo === "2/08/2026") {
+
+                document.getElementById("mensaje").innerHTML =
+                    "🔓 ¡Código correcto!";
+
+                document.getElementById("mensaje").style.color =
+                    "#00ff88";
+
+                document.getElementById("recompensa").style.display =
+                    "block";
+
+            } else {
+
+                document.getElementById("mensaje").innerHTML =
+                    "❌ Código incorrecto.";
+
+                document.getElementById("mensaje").style.color =
+                    "#ff5555";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
